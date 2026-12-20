@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Business Buzzword Bingo</title>
+<meta name="description" content="Learn office, business, government and Army jargon in quick 3x3 bingo games. Free, offline, no account.">
+<meta name="theme-color" content="#cfd6de">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Gold gradients and 3D icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c8"/><stop offset=".38" stop-color="#ffd24a"/>
+      <stop offset=".72" stop-color="#e0a11b"/><stop offset="1" stop-color="#b37509"/>
+    </linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfd6de"/>
+      <stop offset="1" stop-color="#8e99a6"/>
+    </linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8d8d"/><stop offset=".5" stop-color="#e23b3b"/><stop offset="1" stop-color="#9c1a1a"/>
+    </linearGradient>
+    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9480f"/><stop offset=".55" stop-color="#ff922b"/><stop offset="1" stop-color="#ffe066"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 5 43 21h-5v20h-10V30h-8v11H10V21H5z"/><path fill="#8a5a08" opacity=".35" d="M20 30h8v11h-8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M6 9h13c2.2 0 4 1 5 2.4C25 10 26.8 9 29 9h13v29H29c-2 0-3.8.8-5 2.2C22.8 38.8 21 38 19 38H6z"/><path d="M24 12v27" stroke="#8a5a08" stroke-width="2"/><path d="M10 16h9M10 21h9M10 26h7M29 16h9M29 21h9M29 26h7" stroke="#8a5a08" stroke-width="1.8" opacity=".55"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 48 48"><rect x="7" y="26" width="9" height="15" rx="2" fill="url(#gGold)"/><rect x="19.5" y="16" width="9" height="25" rx="2" fill="url(#gGold)"/><rect x="32" y="7" width="9" height="34" rx="2" fill="url(#gGold)"/><rect x="4" y="41" width="40" height="3" rx="1.5" fill="#8a5a08"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 48 48"><g fill="url(#gGold)"><rect x="20" y="3" width="8" height="10" rx="2"/><rect x="20" y="35" width="8" height="10" rx="2"/><rect x="3" y="20" width="10" height="8" rx="2"/><rect x="35" y="20" width="10" height="8" rx="2"/><rect x="20" y="3" width="8" height="10" rx="2" transform="rotate(45 24 24)"/><rect x="20" y="35" width="8" height="10" rx="2" transform="rotate(45 24 24)"/><rect x="3" y="20" width="10" height="8" rx="2" transform="rotate(45 24 24)"/><rect x="35" y="20" width="10" height="8" rx="2" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="14"/></g><circle cx="24" cy="24" r="5.5" fill="#8a5a08"/></symbol>
+  <symbol id="i-play" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M15 8c0-1.6 1.7-2.5 3-1.7l22 15.9c1.2.9 1.2 2.7 0 3.6L18 41.7c-1.3.8-3-.1-3-1.7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path fill="url(#gRed)" d="M24 42C10 32 4.5 25 4.5 16.8 4.5 10.5 9.3 6 15 6c4 0 7 2.2 9 5.5C26 8.2 29 6 33 6c5.7 0 10.5 4.5 10.5 10.8C43.5 25 38 32 24 42z"/><ellipse cx="14" cy="14" rx="5" ry="3" fill="#fff" opacity=".45" transform="rotate(-30 14 14)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 3.5l6.1 13.3 14.4 1.5-10.8 9.7 3 14.2L24 34.9l-12.7 7.3 3-14.2L3.5 18.3l14.4-1.5z"/><path fill="#fff" opacity=".35" d="M24 9l4 9-4 3-4-3z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M6 18h9l11-9v30l-11-9H6z"/><path d="M31 17c2.5 2 2.5 12 0 14M35.5 12.5c5 4.5 5 18.5 0 23" stroke="url(#gGold)" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 4c8 0 14 6 14 13.5 0 5-2.6 8.2-5 10.6-1.6 1.6-2.5 3.4-2.5 5.4H17.5c0-2-.9-3.8-2.5-5.4-2.4-2.4-5-5.6-5-10.6C10 10 16 4 24 4z"/><rect x="17" y="35" width="14" height="4" rx="2" fill="#b37509"/><rect x="18.5" y="40" width="11" height="4" rx="2" fill="#8a5a08"/><path d="M19 17a5 5 0 0 1 5-5" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 48 48"><rect x="14" y="13" width="26" height="31" rx="4" fill="url(#gGold)"/><rect x="7" y="4" width="26" height="31" rx="4" fill="url(#gSilver)" stroke="#8a5a08" stroke-width="2"/><path d="M12 12h16M12 18h16M12 24h11" stroke="#8a5a08" stroke-width="2" opacity=".6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 48 48"><path d="M14 24 34 12M14 24l20 12" stroke="#8a5a08" stroke-width="3.5"/><circle cx="12" cy="24" r="7" fill="url(#gGold)"/><circle cx="35" cy="11" r="7" fill="url(#gGold)"/><circle cx="35" cy="37" r="7" fill="url(#gGold)"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 48 48"><path fill="url(#gFlame)" d="M24 3c3 8 13 13 13 26 0 8-5.8 15-13 15s-13-7-13-15c0-6 3-10 6.5-13.5 0 5 2 8.5 5.5 9.5-2-8-.5-15.5 1-22z"/><path fill="#fff3bf" opacity=".85" d="M24 26c2 4 6 6 6 11 0 3.5-2.7 6-6 6s-6-2.5-6-6c0-4 4-6 6-11z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 48 48"><rect x="7" y="21" width="34" height="23" rx="3" fill="url(#gGold)"/><rect x="21" y="21" width="6" height="23" fill="#d64545"/><g class="gift-lid"><rect x="4" y="13" width="40" height="9" rx="3" fill="url(#gGold)"/><rect x="21" y="13" width="6" height="9" fill="#d64545"/><path d="M24 13c-3-6-11-8-11-3s8 3 11 3zm0 0c3-6 11-8 11-3s-8 3-11 3z" fill="#e23b3b"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 48 48"><path d="M12 9H5c0 8 3 13 9 14M36 9h7c0 8-3 13-9 14" stroke="url(#gGold)" stroke-width="3.5" fill="none"/><path fill="url(#gGold)" d="M11 5h26v10c0 9-5.8 15-13 15S11 24 11 15z"/><rect x="21" y="29" width="6" height="7" fill="#c98a12"/><path fill="url(#gGold)" d="M14 36h20l2 7H12z"/><path d="M17 9v8c0 4 2 7 4 8" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 48 48"><path d="M15 22v-6a9 9 0 0 1 18 0v6" stroke="url(#gSilver)" stroke-width="5" fill="none"/><rect x="10" y="21" width="28" height="22" rx="4" fill="url(#gSilver)"/><circle cx="24" cy="30" r="3.2" fill="#5b6672"/><rect x="22.6" y="31" width="2.8" height="6" rx="1.2" fill="#5b6672"/></symbol>
+  <symbol id="i-back" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M30.5 6.5 34 10 20 24l14 14-3.5 3.5L13 24z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" stroke="url(#gGold)" stroke-width="5" fill="none"/><path d="m29 29 11 11" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="i-review" viewBox="0 0 48 48"><path d="M38 24a14 14 0 1 1-4.1-9.9" stroke="url(#gGold)" stroke-width="5" fill="none" stroke-linecap="round"/><path fill="url(#gGold)" d="M41 6v14H27z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="34" rx="4" fill="url(#gSilver)"/><rect x="6" y="9" width="36" height="10" rx="4" fill="url(#gGold)"/><rect x="13" y="4" width="4" height="9" rx="2" fill="#8a5a08"/><rect x="31" y="4" width="4" height="9" rx="2" fill="#8a5a08"/><path d="M13 26h5v5h-5zM21.5 26h5v5h-5zM30 26h5v5h-5zM13 34h5v5h-5zM21.5 34h5v5h-5z" fill="#8a5a08" opacity=".6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M18 34 7 23l4-4 7 7L37 7l4 4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 48 48"><path fill="url(#gRed)" d="M10 14l4-4 10 10 10-10 4 4-10 10 10 10-4 4-10-10-10 10-4-4 10-10z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 5c7 0 12 5 12 12v9l5 8H7l5-8v-9c0-7 5-12 12-12z"/><circle cx="24" cy="38.5" r="4.5" fill="#b37509"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M30 4a20 20 0 1 0 14 26A16 16 0 0 1 30 4z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M18 8l22-5v28a6 6 0 1 1-4-5.6V11l-14 3v21a6 6 0 1 1-4-5.6z"/></symbol>
+  <symbol id="i-vibrate" viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="4" fill="url(#gSilver)" stroke="#8a5a08" stroke-width="2"/><path d="M9 15v18M4 19v10M39 15v18M44 19v10" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="10" fill="url(#gGold)"/><circle cx="13" cy="24" r="3.5" fill="#8a5a08"/><path fill="url(#gGold)" d="M23 21h21v6h-4v6h-5v-6h-3v4h-5v-4h-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="5" rx="2" fill="url(#gRed)"/><rect x="19" y="4" width="10" height="6" rx="2" fill="url(#gRed)"/><path fill="url(#gRed)" d="M11 16h26l-2.5 26h-21z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#gGold)"/><g stroke="#8a5a08" stroke-width="2" fill="none" opacity=".8"><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M5 24h38M8 14h32M8 34h32M24 5v38"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z"/><path fill="#8a5a08" opacity=".3" d="M24 3v42C14 41 7 33 7 22V9z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M5 40 16 8h6l11 32h-6l-3-9H14l-3 9zm10.7-14h8.6L20 13zM33 40l6-17h4l5 17h-4l-1-4h-5l-1 4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gGold)"/><circle cx="24" cy="14" r="3" fill="#8a5a08"/><rect x="21" y="20" width="6" height="16" rx="2" fill="#8a5a08"/></symbol>
+  <symbol id="i-portal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gGold)" stroke-width="4"/><circle cx="24" cy="24" r="12" fill="none" stroke="url(#gSilver)" stroke-width="4"/><circle cx="24" cy="24" r="5" fill="url(#gGold)"/></symbol>
+  <!-- chapter icons -->
+  <symbol id="c-office" viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="2" fill="url(#gGold)"/><g fill="#8a5a08" opacity=".55"><rect x="14" y="9" width="6" height="5"/><rect x="28" y="9" width="6" height="5"/><rect x="14" y="18" width="6" height="5"/><rect x="28" y="18" width="6" height="5"/><rect x="14" y="27" width="6" height="5"/><rect x="28" y="27" width="6" height="5"/></g><rect x="20" y="35" width="8" height="9" fill="#8a5a08"/></symbol>
+  <symbol id="c-meet" viewBox="0 0 48 48"><g fill="url(#gGold)"><circle cx="24" cy="13" r="7"/><path d="M12 40c0-8 5-13 12-13s12 5 12 13z"/><circle cx="9" cy="18" r="5"/><path d="M1 40c0-6 3-10 8-10 2 0 3.5.6 4.7 1.6C11.6 34 11 37 11 40z"/><circle cx="39" cy="18" r="5"/><path d="M47 40c0-6-3-10-8-10-2 0-3.5.6-4.7 1.6C36.4 34 37 37 37 40z"/></g></symbol>
+  <symbol id="c-tech" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 3c7 5 10 13 10 22l-4 8H18l-4-8c0-9 3-17 10-22z"/><circle cx="24" cy="19" r="4.5" fill="url(#gSilver)" stroke="#8a5a08" stroke-width="1.5"/><path fill="#d64545" d="M14 25 7 33v6l9-4zM34 25l7 8v6l-9-4z"/><path fill="url(#gFlame)" d="M19 34h10l-5 11z"/></symbol>
+  <symbol id="c-fin" viewBox="0 0 48 48"><g fill="url(#gGold)" stroke="#8a5a08" stroke-width="1.5"><ellipse cx="24" cy="38" rx="15" ry="5"/><path d="M9 32v6c0 2.8 6.7 5 15 5s15-2.2 15-5v-6"/><ellipse cx="24" cy="31" rx="15" ry="5"/><path d="M9 24v7c0 2.8 6.7 5 15 5s15-2.2 15-5v-7"/><ellipse cx="24" cy="23" rx="15" ry="5"/><path d="M9 15v8c0 2.8 6.7 5 15 5s15-2.2 15-5v-8"/><ellipse cx="24" cy="14" rx="15" ry="5"/></g></symbol>
+  <symbol id="c-sales" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M6 18h8l22-12v36L14 30H6z"/><rect x="11" y="30" width="7" height="12" rx="2" fill="#b37509"/><path d="M40 17c3 3 3 11 0 14" stroke="url(#gGold)" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="c-hr" viewBox="0 0 48 48"><circle cx="24" cy="13" r="9" fill="url(#gGold)"/><path fill="url(#gGold)" d="M7 45c0-11 7-18 17-18s17 7 17 18z"/><path fill="#d64545" d="M24 27l3 4-3 12-3-12z"/></symbol>
+  <symbol id="c-strat" viewBox="0 0 48 48"><circle cx="22" cy="26" r="18" fill="url(#gGold)"/><circle cx="22" cy="26" r="12" fill="url(#gSilver)"/><circle cx="22" cy="26" r="6" fill="url(#gRed)"/><path d="M22 26 42 6" stroke="#5b6672" stroke-width="3"/><path fill="#d64545" d="M38 4h7v7l-4-2z"/></symbol>
+  <symbol id="c-supply" viewBox="0 0 48 48"><rect x="2" y="12" width="28" height="22" rx="2" fill="url(#gGold)"/><path fill="url(#gSilver)" d="M30 18h9l7 8v8H30z"/><circle cx="12" cy="36" r="5" fill="#3a4553"/><circle cx="38" cy="36" r="5" fill="#3a4553"/><circle cx="12" cy="36" r="2" fill="#cfd6de"/><circle cx="38" cy="36" r="2" fill="#cfd6de"/></symbol>
+  <symbol id="c-gov" viewBox="0 0 48 48"><path fill="url(#gGold)" d="M24 4l3 3v4c6 1.5 10 6 10 11H11c0-5 4-9.5 10-11V7z"/><rect x="8" y="22" width="32" height="3" fill="#b37509"/><g fill="url(#gGold)"><rect x="10" y="26" width="4" height="13"/><rect x="18" y="26" width="4" height="13"/><rect x="26" y="26" width="4" height="13"/><rect x="34" y="26" width="4" height="13"/></g><rect x="5" y="39" width="38" height="5" rx="1" fill="#b37509"/></symbol>
+  <symbol id="c-army" viewBox="0 0 48 48"><path fill="url(#gSilver)" d="M24 2l19 7v14c0 12-8 20-19 24C13 43 5 35 5 23V9z" stroke="#8a5a08" stroke-width="1.5"/><path fill="url(#gGold)" d="M24 11l3.8 8.3 9 .9-6.8 6 1.9 8.8L24 30.5 16.1 35l1.9-8.8-6.8-6 9-.9z"/></symbol>
+</svg>
+
+<div class="bg-metal" aria-hidden="true"></div>
+<div class="bg-shine" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="topbar">
+    <button class="icon-btn back-btn" id="backBtn" aria-label="Back"><svg class="i3d"><use href="#i-back"/></svg></button>
+    <div class="brand" id="brandHome">
+      <div class="mini-coin"><img src="icons/coin.webp" alt=""></div>
+      <div class="brand-text"><b>Buzzword Bingo</b><small id="topSub">Learn business words</small></div>
+    </div>
+    <a class="hp-link" href="https://products.hiprogress.com" target="_blank" rel="noopener">Hi<span>Progress</span></a>
+  </header>
+
+  <main id="screens">
+    <!-- HOME -->
+    <section class="screen" id="s-home" data-strip="0"></section>
+    <!-- GAME -->
+    <section class="screen" id="s-game" data-strip="1"></section>
+    <!-- WORDS -->
+    <section class="screen" id="s-words" data-strip="2"></section>
+    <!-- PROGRESS -->
+    <section class="screen" id="s-progress" data-strip="3"></section>
+    <!-- SETTINGS -->
+    <section class="screen" id="s-settings" data-strip="4"></section>
+  </main>
+
+  <div class="strip" id="strip" aria-label="HiProgress products"></div>
+
+  <nav class="nav" id="nav">
+    <button data-go="home" class="nav-btn"><svg class="i3d"><use href="#i-home"/></svg><span>Home</span></button>
+    <button data-go="words" class="nav-btn"><svg class="i3d"><use href="#i-book"/></svg><span>Words</span></button>
+    <button data-go="progress" class="nav-btn"><svg class="i3d"><use href="#i-chart"/></svg><span>Progress</span></button>
+    <button data-go="settings" class="nav-btn"><svg class="i3d"><use href="#i-gear"/></svg><span>Settings</span></button>
+  </nav>
+</div>
+
+<div id="overlay" class="overlay" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Splash -->
+<div id="splash" class="splash">
+  <div class="splash-coin coin3d big"><div class="coin-spin"></div></div>
+  <h1 class="splash-title">Learn Business<br><span>Buzzword Bingo</span></h1>
+</div>
+
+<script src="words.js"></script>
+<script src="products.js"></script>
+<script src="core.js"></script>
+<script src="fx.js"></script>
+<script src="game.js"></script>
+<script src="screens.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
