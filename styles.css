@@ -215,7 +215,7 @@ html[data-theme="dark"] .splash{background:linear-gradient(160deg,#4a535e,#1c212
 .timer b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900}
 .board-wrap{perspective:900px;margin:6px auto 0;max-width:460px}
 .board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;transform-style:preserve-3d;transition:transform .2s ease-out}
-.tile{aspect-ratio:1/1;border:0;padding:0;background:none;perspective:600px;position:relative;min-height:48px}
+.tile{aspect-ratio:1/1;border:0;padding:0;background:none;perspective:600px;position:relative;min-height:48px;touch-action:manipulation;-webkit-user-select:none}
 .tile .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .tile .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;
   text-align:center;padding:6px;font-weight:800;word-break:break-word;hyphens:auto;line-height:1.15}

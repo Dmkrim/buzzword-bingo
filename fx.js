@@ -98,21 +98,26 @@ function confirmSheet(title, text, okLabel, onOk) {
 
 /* ---------- tilt the board with the phone (3D) ---------- */
 const Tilt = (() => {
-  let target = null, on = false;
+  let target = null, on = false, pressing = false;
+  function set(x, y) { if (target && !pressing) target.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`; }
   function handler(e) {
     if (!target) return;
-    const x = Math.max(-12, Math.min(12, (e.gamma || 0) / 3));
-    const y = Math.max(-12, Math.min(12, ((e.beta || 45) - 45) / 4));
-    target.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    set(Math.max(-8, Math.min(8, (e.gamma || 0) / 4)), Math.max(-8, Math.min(8, ((e.beta || 45) - 45) / 5)));
   }
   function pointer(e) {
-    if (!target) return; const r = target.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - .5) * 10, y = ((e.clientY - r.top) / r.height - .5) * 10;
-    target.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    if (!target || e.pointerType !== 'mouse') return;      // touch never moves the board
+    const r = target.getBoundingClientRect();
+    set(((e.clientX - r.left) / r.width - .5) * 8, ((e.clientY - r.top) / r.height - .5) * 8);
   }
   function attach(el) {
     target = el;
-    if (!on) { on = true; addEventListener('deviceorientation', handler); addEventListener('pointermove', pointer); }
+    if (!on) {
+      on = true;
+      addEventListener('deviceorientation', handler); addEventListener('pointermove', pointer);
+      addEventListener('pointerdown', () => { pressing = true; }, true);
+      addEventListener('pointerup', () => { setTimeout(() => pressing = false, 250); }, true);
+      addEventListener('pointercancel', () => { pressing = false; }, true);
+    }
   }
   function detach() { if (target) target.style.transform = ''; target = null; }
   return { attach, detach };

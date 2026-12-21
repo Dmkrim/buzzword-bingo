@@ -55,7 +55,10 @@ const Game = {
         <button class="btn btn-silver" id="gQuit">${ico('i-x')} Quit</button>
       </div>
       <p class="muted center" style="font-size:.9rem">Tap the word that matches the meaning. Wrong or late = lose a heart.</p>`;
-    $$('.tile', el).forEach(t => t.onclick = () => this.tap(t));
+    $$('.tile', el).forEach(t => {
+      t.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); this.tap(t); });
+      t.addEventListener('click', e => { if (e.detail === 0) this.tap(t); });   // keyboard / accessibility
+    });
     $('#gHear').onclick = () => { if (G.cur != null) speak(WORDS[G.cur].m); };
     $('#gHint').onclick = () => this.hint();
     $('#gQuit').onclick = () => this.quit();
@@ -92,7 +95,8 @@ const Game = {
   },
 
   tap(tile) {
-    if (!G || G.over || G.cur == null) return;
+    if (!G || G.over) return;
+    if (G.cur == null) { const c = $('#gClue'); if (c) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 250 }); return; }
     const id = +tile.dataset.id;
     audio();
     if (id === G.cur) {
@@ -103,7 +107,7 @@ const Game = {
       this.checkLines();
       this.updateScore();
       G.queue.shift(); G.cur = null;
-      setTimeout(() => this.next(), 380);
+      this.next();
     } else {
       SFX.bad(); buzz([60, 40, 60]);
       tile.classList.remove('wrong'); void tile.offsetWidth; tile.classList.add('wrong');
@@ -123,7 +127,7 @@ const Game = {
     const id = G.queue.shift(); G.queue.push(id);   // ask again later
     G.cur = null;
     if (this.loseLife()) return;
-    setTimeout(() => this.next(), 1300);
+    setTimeout(() => this.next(), 1000);
   },
 
   loseLife() {

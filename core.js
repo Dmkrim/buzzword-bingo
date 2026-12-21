@@ -1,6 +1,6 @@
 /* core.js – state, storage, levels, sound, voice, navigation helpers */
 'use strict';
-const APP_VERSION = '1.1.0 (V02)';
+const APP_VERSION = '1.2.0 (V03)';
 const LEVELS_PER_CHAPTER = 10;
 const TOTAL_LEVELS = BANK.length * LEVELS_PER_CHAPTER; // 100
 const STORE_KEY = 'bbb_state_v1';
