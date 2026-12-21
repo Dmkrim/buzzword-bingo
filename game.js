@@ -47,7 +47,7 @@ const Game = {
       <div class="board-wrap"><div class="board" id="gBoard">
         ${G.grid.map((id, i) => { const w = WORDS[id]; const sz = w.t.length > 16 ? 't-sm' : w.t.length > 9 ? 't-md' : 't-lg';
           return `<button class="tile deal" data-i="${i}" data-id="${id}" style="animation-delay:${i * 70}ms"><div class="inner" style="animation-delay:${i * 70}ms">
-            <div class="face front ${sz}">${esc(w.t)}</div><div class="face back ${sz}">${ico('i-check')}${esc(w.t)}</div></div></button>`; }).join('')}
+            <div class="face front ${sz}">${esc(w.t)}</div><div class="face back ${sz}">${ico('i-check')}<span>${esc(w.t)}</span>${w.f ? `<small class="full ${w.f.length > 40 ? 'xs' : w.f.length > 24 ? 'sm' : ''}">${esc(w.f)}</small>` : ''}</div></div></button>`; }).join('')}
         <svg class="beams" id="gBeams" viewBox="0 0 300 300" preserveAspectRatio="none"></svg>
       </div></div>
       <div class="game-tools">
