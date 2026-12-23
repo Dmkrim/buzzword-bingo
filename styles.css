@@ -417,3 +417,11 @@ body.in-game .nav{display:none}
 .center{text-align:center}
 .mt{margin-top:12px}
 .version{font-size:.8rem;color:var(--muted);text-align:center;margin:14px 0 4px}
+
+/* ---------- About ---------- */
+.link-row small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.link-btn{width:100%;border:0;background:none;text-align:left;padding:0;border-radius:12px}
+.link-row .chev{font-size:1.6rem;line-height:1;color:var(--muted)}
+.link-row:active{opacity:.6}
+.about-hero .coin3d{width:130px;height:130px}
+#s-about .card p{margin:8px 0}

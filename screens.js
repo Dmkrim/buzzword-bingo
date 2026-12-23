@@ -1,7 +1,7 @@
 /* screens.js – navigation, Home, Words, Progress, Settings, Onboarding */
 'use strict';
-const SCREENS = ['home', 'game', 'words', 'progress', 'settings'];
-const SUBS = { home: 'Learn business words', words: 'Word Bank – 650 words', progress: 'Your progress', settings: 'Settings' };
+const SCREENS = ['home', 'game', 'words', 'progress', 'settings', 'about'];
+const SUBS = { home: 'Learn business words', words: 'Word Bank – 650 words', progress: 'Your progress', settings: 'Settings', about: 'About this app' };
 
 const Nav = {
   cur: 'home',
@@ -9,7 +9,7 @@ const Nav = {
     if (name !== 'game' && G && !G.over) Game.stop();
     this.cur = name;
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + name));
-    $$('.nav-btn').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+    $$('.nav-btn').forEach(b => b.classList.toggle('on', b.dataset.go === (name === 'about' ? 'settings' : name)));
     document.body.classList.toggle('in-game', name === 'game');
     document.body.classList.toggle('can-back', name !== 'home');
     $('#topSub').textContent = name === 'game' ? (opts.sub || 'Play') : SUBS[name];
@@ -19,6 +19,7 @@ const Nav = {
     if (name === 'words') Words.render();
     if (name === 'progress') Progress.render();
     if (name === 'settings') Settings.render();
+    if (name === 'about') About.render();
     const sc = $('#s-' + name); if (sc && name !== 'home') sc.scrollTop = 0;
     SFX.tap();
   },
@@ -26,6 +27,7 @@ const Nav = {
   back() {
     if (sheetOpen()) { if ($('#overlay').dataset.dismiss || !G || G.over) { closeSheet(); if (G && G.over && Nav.cur === 'game') Nav.home(); } return true; }
     if (this.cur === 'game') { if (G && !G.over) Game.quit(); else this.home(); return true; }
+    if (this.cur === 'about') { this.go('settings'); const s = $('#s-settings'); s.scrollTop = s.scrollHeight; return true; }
     if (this.cur !== 'home') { this.home(); return true; }
     return false;
   }
@@ -231,15 +233,10 @@ const Settings = {
         <textarea id="restoreBox" class="mt" placeholder="Paste a backup code here"></textarea>
         <button class="btn btn-silver btn-wide mt" id="restoreBtn">${ico('i-review')} Restore progress</button>
       </div>
-      <div class="card"><h2>${ico('i-info')} About</h2>
-        <a class="link-row" href="https://products.hiprogress.com" target="_blank" rel="noopener">${ico('i-globe')} HiProgress products</a>
-        <a class="link-row" href="https://play.google.com/store/apps/details?id=com.hiprogress.productpath" target="_blank" rel="noopener">${ico('c-tech')} Product Path – create your new product</a>
-        <a class="link-row" href="https://play.google.com/store/apps/details?id=com.hiprogress.promotionwarfare" target="_blank" rel="noopener">${ico('c-strat')} Promotion Warfare – career strategy</a>
-        <a class="link-row" href="https://play.google.com/store/apps/details?id=com.hiprogress.problemsolver" target="_blank" rel="noopener">${ico('c-office')} Business Problems Solver</a>
-        <a class="link-row" href="privacy.html" target="_blank" rel="noopener">${ico('i-shield')} Privacy policy</a>
-        <button class="btn btn-silver btn-wide mt" id="tour">${ico('i-info')} Show the tutorial again</button>
+      <div class="card">
+        <button class="link-row link-btn" id="aboutBtn">${ico('i-info')}<span class="grow">About<small>Version ${APP_VERSION}, our apps, privacy</small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="btn btn-silver btn-wide mt" id="tour">${ico('i-play')} Show the tutorial again</button>
         <button class="btn btn-silver btn-wide mt" id="resetBtn" style="color:var(--red)">${ico('i-trash')} Reset app</button>
-        <p class="version">Learn Business Buzzword Bingo · ${APP_VERSION}<br>Works offline · No account · No data leaves your phone</p>
       </div>`;
     const root = $('#s-settings');
     $$('[data-seg]', root).forEach(g => { const k = g.dataset.seg; $$('button', g).forEach(b => { b.classList.toggle('on', b.dataset.v === S.set[k]);
@@ -262,6 +259,7 @@ const Settings = {
         confirmSheet('Restore progress?', 'This replaces the progress on this phone.', 'Restore', () => { S = { ...DEFAULT_STATE(), ...o }; saveNow(); applySettings(); toast('Progress restored ✓'); Nav.home(); });
       } catch (e) { toast('This backup code is not valid'); }
     };
+    $('#aboutBtn').onclick = () => Nav.go('about');
     $('#tour').onclick = () => Onboarding.show();
     $('#resetBtn').onclick = () => confirmSheet('Reset the app?', 'All levels, stars, words and settings will be deleted. This cannot be undone.', 'Reset', () => {
       localStorage.removeItem(STORE_KEY); S = DEFAULT_STATE(); S.onboarded = true; saveNow(); applySettings(); toast('App reset'); Nav.home(); });
@@ -273,6 +271,35 @@ const Settings = {
   }
 };
 if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => Settings.fillVoices());
+
+/* ================= ABOUT ================= */
+const About = {
+  render() {
+    const play = id => 'https://play.google.com/store/apps/details?id=com.hiprogress.' + id;
+    const link = (href, icon, title, sub) => `<a class="link-row" href="${href}" target="_blank" rel="noopener">${ico(icon)}<span class="grow">${title}<small>${sub}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+    $('#s-about').innerHTML = `
+      <div class="hero about-hero">
+        <div class="coin3d"></div><div class="coin-shadow"></div>
+        <h1>Learn Business Buzzword Bingo</h1>
+        <p>Version ${APP_VERSION}</p>
+      </div>
+      <div class="card"><h2>${ico('i-book')} What it is</h2>
+        <p>A bingo game that teaches the words people use at work: office talk, business slang, and US government and Army terms.</p>
+        <p><b>${WORDS.length} words</b> in <b>${BANK.length} chapters</b> and <b>${TOTAL_LEVELS} levels</b>. Every word has a simple meaning and an example sentence.</p></div>
+      <div class="card"><h2>${ico('i-play')} How to play</h2>
+        <p>Read the meaning, then tap the matching word before the time runs out. A wrong or late answer costs a heart. Fill a row, column or diagonal for a BINGO bonus.</p></div>
+      <div class="card"><h2>${ico('i-star')} More from HiProgress</h2>
+        ${link('https://products.hiprogress.com', 'i-globe', 'HiProgress products', 'See everything we make')}
+        ${link(play('productpath'), 'c-tech', 'Product Path', 'Create your new product')}
+        ${link(play('promotionwarfare'), 'c-strat', 'Promotion Warfare', 'Career strategy')}
+        ${link(play('problemsolver'), 'c-office', 'Business Problems Solver', 'Solve business problems step by step')}</div>
+      <div class="card"><h2>${ico('i-shield')} Privacy</h2>
+        <p>No account and no sign-in. Your progress is saved only on your phone.</p>
+        ${link('privacy.html', 'i-shield', 'Privacy policy', 'Read the full text')}</div>
+      <p class="version">Made by HiProgress</p>`;
+    mountCoins();
+  }
+};
 
 /* ================= REMINDER (optional, best effort) ================= */
 const Reminder = {
