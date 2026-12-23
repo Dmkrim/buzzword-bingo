@@ -1,5 +1,5 @@
 /* Service worker – offline app + cached product pictures + optional daily reminder */
-const VERSION = 'bbb-v1.2.0';
+const VERSION = 'bbb-v1.3.0';
 const SHELL = ['./', 'index.html', 'styles.css', 'core.js', 'fx.js', 'game.js', 'screens.js', 'main.js', 'words.js', 'products.js',
   'manifest.json', 'privacy.html', 'icons/coin.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 

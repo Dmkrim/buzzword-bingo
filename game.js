@@ -55,10 +55,18 @@ const Game = {
         <button class="btn btn-silver" id="gQuit">${ico('i-x')} Quit</button>
       </div>
       <p class="muted center" style="font-size:.9rem">Tap the word that matches the meaning. Wrong or late = lose a heart.</p>`;
-    $$('.tile', el).forEach(t => {
-      t.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); this.tap(t); });
-      t.addEventListener('click', e => { if (e.detail === 0) this.tap(t); });   // keyboard / accessibility
+    // One touch handler for the whole card area. It finds the nearest tile from the finger position,
+    // so taps never get lost on the 3D-tilted card, between tiles, or on the tile's edge.
+    const wrap = $('.board-wrap', el);
+    wrap.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      const t = pickTile(e.clientX, e.clientY);
+      if (!t) return;
+      e.preventDefault();
+      t.classList.add('press'); setTimeout(() => t.classList.remove('press'), 160);
+      this.tap(t);
     });
+    $$('.tile', el).forEach(t => t.addEventListener('click', e => { if (e.detail === 0) this.tap(t); }));   // keyboard
     $('#gHear').onclick = () => { if (G.cur != null) speak(WORDS[G.cur].m); };
     $('#gHint').onclick = () => this.hint();
     $('#gQuit').onclick = () => this.quit();
@@ -247,6 +255,19 @@ const Game = {
     overlayClose = () => { if (G && !G.over) { G.paused = false; G.last = performance.now(); } };
   }
 };
+
+/* nearest playable tile to a finger position (tile area + 14 px around it) */
+function pickTile(x, y) {
+  let best = null, bestD = 1e9;
+  $$('#gBoard .tile').forEach(t => {
+    if (t.classList.contains('found') || t.classList.contains('gone')) return;
+    const r = t.getBoundingClientRect(), pad = 14;
+    if (x < r.left - pad || x > r.right + pad || y < r.top - pad || y > r.bottom + pad) return;
+    const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+    if (d < bestD) { bestD = d; best = t; }
+  });
+  return best;
+}
 
 function newRound() {
   S.round++; S.unlocked = 0; S.stars = {}; saveNow();

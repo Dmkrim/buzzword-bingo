@@ -242,7 +242,9 @@ html[data-theme="dark"] .tile .front{background:linear-gradient(150deg,#7c8792,#
 @keyframes reveal{50%{transform:scale(1.08) translateZ(30px)}}
 .tile.gone{pointer-events:none}
 .tile.gone .inner{transform:scale(.6) rotateX(70deg);opacity:.25;transition:all .5s}
-.tile:active .front{transform:translateY(4px);box-shadow:0 2px 0 #8f9aa7}
+.tile.press .front{transform:translateY(4px);box-shadow:0 2px 0 #8f9aa7}
+.tile *{pointer-events:none}
+#s-game,.board-wrap{touch-action:manipulation}
 .tile .t-sm{font-size:.82rem}.tile .t-md{font-size:.95rem}.tile .t-lg{font-size:1.15rem}
 .beams{position:absolute;inset:0;pointer-events:none;overflow:visible;transform:translateZ(40px)}
 .beams line{stroke:#fff6c8;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 6px #ffd24a) drop-shadow(0 0 14px #ffb000);
